@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clavindish App Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a private-bank app, calm and assured, shown as a real phone you can tap through
+   IDEA: the "financial master key" — one key, every door: banking, pay, invest, property, business
+   PICTURE: the working phone itself, centre stage, with a presenter rail of every feature
+   COLOUR and TYPE: deep navy fields, champagne gold accent, rose for alerts; Cormorant Garamond titles, Inter body
+   LAYOUT: rail left, phone right on desktop; on a phone the app fills the screen */
+:root{--ink:#0a0f1a;--navy:#0f1726;--card:rgba(255,255,255,.045);--line:rgba(201,169,110,.22);--gold:#c9a96e;--gold2:#e3c891;--bronze:#a8793f;--rose:#cf8a96;--text:#ece8e0;--muted:#8f98a8;--green:#8fd0a8;--red:#e39aa5;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font:16px/1.5 var(--sans);color:var(--text);background:radial-gradient(ellipse at 75% 15%,rgba(201,169,110,.13),transparent 55%),radial-gradient(ellipse at 5% 95%,rgba(207,138,150,.08),transparent 50%),#070b13;display:flex;align-items:center;justify-content:center;gap:56px;min-height:100vh;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,.row:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+input,select{font:inherit;color:inherit}
+.side{width:350px;display:flex;flex-direction:column;gap:16px;max-height:92vh;overflow:auto;scrollbar-width:none}
+.wm{font-family:var(--serif);font-size:2rem;color:#f4efe5;line-height:1}.wm small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.5em;color:var(--gold);margin-top:6px}
+.side h1{font-family:var(--serif);font-weight:600;font-size:2.4rem;line-height:1.05;color:#f4efe5}
+.side p{color:var(--muted);font-size:.9rem;line-height:1.6}
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.jump button{font-size:.8rem;text-align:left;padding:.6rem .7rem;border:1px solid var(--line);border-radius:10px;color:#d8d2c5;transition:.2s}
+.jump button:hover,.jump button.on{border-color:var(--gold);color:var(--gold2);background:rgba(201,169,110,.08)}
+.demo{display:flex;gap:8px}
+.demo button{flex:1;padding:.85rem;border-radius:12px;font-size:.82rem;font-weight:600}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--bronze));color:#0a0f1a}
+.btn-line{border:1px solid var(--gold);color:var(--gold2)}
+.note{font-size:.74rem;color:var(--muted);border-left:2px solid var(--rose);padding-left:10px;line-height:1.5}
+.device{width:390px;height:844px;border-radius:58px;padding:12px;background:linear-gradient(145deg,#3a4255,#0b1019 40%,#2b3244);box-shadow:0 60px 120px rgba(0,0,0,.7),0 0 0 1px rgba(201,169,110,.25),inset 0 0 0 2px #05080e;flex:none;position:relative}
+.screen{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,rgba(201,169,110,.15),transparent 50%),linear-gradient(180deg,#111a2c,#0a0f1a 60%);isolation:isolate}
+.status{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-size:.82rem;font-weight:600;z-index:50;pointer-events:none}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#000;border-radius:20px;z-index:60}
+@media(max-width:860px){body{display:block;overflow:auto;background:#0a0f1a}.side{display:none}.device{width:100vw;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}.screen{border-radius:0}.island{display:none}}
+@media(max-height:880px) and (min-width:861px){.device{transform:scale(calc(100vh / 900));transform-origin:center}}
+.view{position:absolute;inset:0;padding:58px 18px 100px;overflow-y:auto;overflow-x:hidden;opacity:0;transform:translateX(22px);pointer-events:none;transition:opacity .3s,transform .3s;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.on{opacity:1;transform:none;pointer-events:auto}
+.view.full{padding-bottom:30px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 16px}
+.top h2{font-family:var(--serif);font-size:1.75rem;font-weight:600;color:#f4efe5;line-height:1.1}
+.top small{display:block;font-size:.74rem;color:var(--muted)}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold2);position:relative;flex:none}
+.iconbtn .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--rose)}
+.back{display:flex;align-items:center;gap:6px;color:var(--gold2);font-size:.88rem;min-height:40px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:14px}
+.hero{border-radius:22px;padding:18px 18px 10px;background:linear-gradient(145deg,rgba(201,169,110,.2),rgba(207,138,150,.06));border:1px solid rgba(201,169,110,.3);position:relative;overflow:hidden}
+.label{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.big{font-family:var(--serif);font-size:2.6rem;line-height:1.05;color:#fff;font-weight:600;margin-top:2px;white-space:nowrap}
+.big span{font-size:1.4rem;color:#c7cdd8}
+.up{color:var(--green);font-size:.78rem}.down{color:var(--red);font-size:.78rem}
+.spark{width:100%;height:58px;display:block;margin-top:4px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
+.sec h3{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.sec button{font-size:.78rem;color:var(--muted)}
+.hub{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hub button{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:16px;padding:12px 2px 10px;font-size:.68rem;color:#d8d2c5;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.2s;min-height:68px}
+.hub button:active{transform:scale(.96)}
+.hub svg{color:var(--gold2)}
+.row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--card);margin-bottom:7px;cursor:pointer;transition:background .2s;width:100%;text-align:left}
+.row:hover{background:rgba(255,255,255,.07)}
+.ic{width:40px;height:40px;border-radius:12px;background:rgba(201,169,110,.13);display:grid;place-items:center;color:var(--gold2);flex:none;font-weight:600;font-size:.8rem}
+.mid{flex:1;min-width:0}
+.row b{display:block;font-size:.88rem;font-weight:500;color:#f4efe5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row em{display:block;font-style:normal;font-size:.72rem;color:var(--muted)}
+.amt{text-align:right;font-size:.88rem;color:#f4efe5;white-space:nowrap}
+.seg{display:flex;background:rgba(255,255,255,.05);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;padding:10px 4px;border-radius:11px;font-size:.8rem;color:var(--muted);transition:.2s}
+.seg button.on{background:rgba(201,169,110,.2);color:var(--gold2)}
+.cta{width:100%;padding:15px;border-radius:16px;background:linear-gradient(135deg,var(--gold2),var(--bronze));color:#0a0f1a;font-weight:600;font-size:.92rem;margin-top:14px;transition:.2s}
+.cta:active{transform:scale(.98)}
+.cta.ghost{background:none;border:1px solid var(--gold);color:var(--gold2)}
+.field{display:block;margin-bottom:10px}
+.field span{display:block;font-size:.72rem;color:var(--muted);margin-bottom:5px}
+.field input,.field select{width:100%;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);font-size:16px;outline:none}
+.field input:focus{border-color:var(--gold)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 13px;border:1px solid var(--line);border-radius:20px;font-size:.78rem;color:#d8d2c5}
+.chip.on{border-color:var(--gold);color:var(--gold2);background:rgba(201,169,110,.12)}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;border:1px solid rgba(255,255,255,.09);border-radius:14px;margin-bottom:8px;font-size:.85rem;cursor:pointer;width:100%;text-align:left}
+.opt.on{border-color:var(--gold);background:rgba(201,169,110,.09);color:var(--gold2)}
+.opt small{display:block;color:var(--muted);font-size:.7rem;margin-top:2px}
+.radio{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+.opt.on .radio{border-color:var(--gold);background:radial-gradient(circle,var(--gold) 45%,transparent 50%)}
+.warn{font-size:.72rem;color:var(--muted);border-left:2px solid var(--rose);padding:2px 0 2px 10px;margin-top:12px;line-height:1.5}
+.prog{height:6px;background:rgba(255,255,255,.08);border-radius:5px;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold2));border-radius:5px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:88px;padding:10px 4px 0;display:flex;justify-content:space-around;align-items:flex-start;background:rgba(8,12,20,.93);border-top:1px solid var(--line);backdrop-filter:blur(14px);z-index:40;transition:transform .35s}
+.tabbar.hide{transform:translateY(110%)}
+.tabbar button{width:66px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.64rem;color:var(--muted);min-height:44px}
+.tabbar button.on{color:var(--gold2)}
+.amountbox{text-align:center;padding:14px 0 4px}
+.amountbox .big{font-size:3.2rem}
+.amountbox small{color:var(--muted);font-size:.76rem}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.keypad button{padding:13px 0;font-size:1.35rem;border-radius:14px;background:rgba(255,255,255,.035);font-weight:300}
+.keypad button:active{background:rgba(201,169,110,.18)}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.3s;z-index:70}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#172136,#0d1422);border-radius:28px 28px 0 0;border-top:1px solid var(--line);padding:10px 20px 34px;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.3,1);z-index:80;max-height:86%;overflow-y:auto}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 14px}
+.sheet h3{font-family:var(--serif);font-size:1.55rem;font-weight:600;color:#f4efe5;margin-bottom:4px}
+.sheet p{font-size:.8rem;color:var(--muted);line-height:1.5}
+.overlay{position:absolute;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(7,11,19,.94);opacity:0;pointer-events:none;transition:.3s;text-align:center;padding:30px}
+.overlay.on{opacity:1;pointer-events:auto}
+.overlay h3{font-family:var(--serif);font-size:1.9rem;font-weight:600;color:#fff;line-height:1.1}
+.overlay p{color:var(--muted);font-size:.86rem;max-width:290px;line-height:1.5}
+.face{width:86px;height:86px;border-radius:24px;border:3px solid var(--gold2);position:relative;animation:pulse 1.2s ease-in-out infinite}
+.face:before,.face:after{content:"";position:absolute;width:10px;height:14px;border-radius:4px;background:var(--gold2);top:26px}.face:before{left:22px}.face:after{right:22px}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 30px rgba(227,200,145,.4)}}
+.tick{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--bronze));display:grid;place-items:center;color:#0a0f1a;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:scale(.3);opacity:0}}
+.toast{position:absolute;left:10px;right:10px;top:54px;z-index:95;display:flex;gap:10px;align-items:center;padding:11px 13px;border-radius:20px;background:rgba(32,40,58,.94);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.09);box-shadow:0 14px 34px rgba(0,0,0,.5);transform:translateY(-240%);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.toast.on{transform:none;opacity:1}
+.nlogo{width:34px;height:34px;border-radius:9px;background:linear-gradient(145deg,#1a2338,#0a0f1a);border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);color:#ece8e0;font-size:1.15rem;flex:none}
+.toast b{display:block;font-size:.78rem;color:#fff}.toast span{display:block;font-size:.74rem;color:#d3d7df;line-height:1.35}
+.splash{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:40px}
+.splash .wm{font-size:3.2rem;animation:fu 1s ease}
+@keyframes fu{0%{opacity:0;transform:translateY(12px)}}
+.ob h2{font-family:var(--serif);font-size:2.1rem;font-weight:600;line-height:1.1;color:#f4efe5}
+.ob p{color:var(--muted);font-size:.92rem;line-height:1.6;margin-top:10px}
+.dots{display:flex;gap:6px;margin:22px 0 4px}.dots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.2);transition:.3s}.dots i.on{width:22px;background:var(--gold)}
+.key{display:block;margin:26px auto 10px;width:230px;height:230px}
+.timeline{position:relative;padding-left:24px}
+.timeline:before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.step{position:relative;padding:8px 0 12px}
+.step:before{content:"";position:absolute;left:-21px;top:12px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--muted);background:#0f1726}
+.step.done:before{background:var(--gold);border-color:var(--gold)}
+.step.now:before{background:var(--rose);border-color:var(--rose);box-shadow:0 0 0 5px rgba(207,138,150,.2)}
+.step b{display:block;font-size:.88rem;font-weight:500;color:#f4efe5}.step em{font-style:normal;font-size:.74rem;color:var(--muted)}
+.qr{background:#fbf8f2;border-radius:20px;padding:14px;width:210px;margin:6px auto 0}.qr svg{width:100%;display:block}
+.code{border:1px dashed var(--gold);border-radius:16px;padding:14px;text-align:center;background:rgba(201,169,110,.07)}
+.code b{display:block;font-family:var(--serif);font-size:1.7rem;letter-spacing:.12em;color:#f4efe5;margin-top:4px}
+.toggle{width:46px;height:28px;border-radius:14px;background:rgba(255,255,255,.16);position:relative;transition:.25s;flex:none}
+.toggle:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.25s}
+.toggle.on{background:var(--gold)}.toggle.on:after{left:21px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini b{display:block;font-size:1rem;color:#f4efe5;font-weight:500;margin-top:3px;white-space:nowrap}.mini small{font-size:.7rem;color:var(--muted)}
+.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 88%;scroll-snap-align:center;aspect-ratio:1.586;border-radius:18px;padding:16px;position:relative;overflow:hidden;color:#f4efe5;border:1px solid rgba(227,200,145,.35)}
+.pcard .t{font-family:var(--serif);font-size:1.3rem}.pcard .k{font-size:.62rem;letter-spacing:.3em;color:var(--gold2)}
+.pcard .chipm{position:absolute;left:16px;top:72px;width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,#f1d99e,#a8793f)}
+.pcard .num{position:absolute;left:16px;bottom:34px;font-size:.95rem;letter-spacing:.18em}
+.pcard .nm{position:absolute;left:16px;bottom:14px;font-size:.7rem;color:#cfc6b4;letter-spacing:.1em}
+.pcard .ty{position:absolute;right:16px;bottom:14px;font-size:.66rem;color:var(--gold2);letter-spacing:.16em}
+.pcard.frozen:after{content:"Frozen";position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,15,26,.6);font-family:var(--serif);font-size:1.6rem;letter-spacing:.1em}
+.c-dig{background:radial-gradient(circle at 80% 10%,rgba(227,200,145,.35),transparent 45%),linear-gradient(135deg,#1b2a4a,#0c1428)}
+.c-phy{background:radial-gradient(circle at 80% 10%,rgba(227,200,145,.3),transparent 45%),linear-gradient(135deg,#1c1c1f,#050506)}
+.c-bus{background:radial-gradient(circle at 80% 10%,rgba(227,200,145,.3),transparent 45%),linear-gradient(135deg,#5a1726,#2a0810)}
+input[type=range]{width:100%;accent-color:var(--gold);height:30px}
+.pill{display:inline-block;font-size:.66rem;padding:3px 8px;border-radius:10px;background:rgba(143,208,168,.14);color:var(--green)}
+.pill.g{background:rgba(201,169,110,.15);color:var(--gold2)}
+.house{height:150px;border-radius:18px;overflow:hidden;margin-bottom:10px}
+.mark{font-size:.7rem;color:var(--muted);text-align:center;margin-top:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<aside class="side">
+ <div class="wm">Clavindish<small>GROUP</small></div>
+ <h1>Your financial master key</h1>
+ <p>A working prototype of the Clavindish app. Tap through it on the phone, or jump straight to a feature below.</p>
+ <div class="jump" id="jump"></div>
+ <div class="demo"><button class="btn-gold" id="tour">Play guided tour</button><button class="btn-line" id="restart">Start again</button><a class="btn-gold" href="/clavindish-app-demo.zip" download style="text-align:center;text-decoration:none;display:block">&#11015; Download the app demo</a></div>
+ <p class="note">Prototype for demonstration. All names, balances, prices and rates are sample data, not offers or advice.</p>
+</aside>
+<div class="device"><div class="screen" id="screen">
+ <div class="island"></div>
+ <div class="status"><span id="clock">9:41</span><span>5G ▮▮▮</span></div>
+ <div id="views"></div>
+ <nav class="tabbar hide" id="tabbar"></nav>
+ <div class="scrim" id="scrim"></div>
+ <div class="sheet" id="sheet"></div>
+ <div class="overlay" id="ov"></div>
+ <div class="toast" id="toast"><div class="nlogo">C</div><div class="mid"><b id="tt"></b><span id="ts"></span></div></div>
+</div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const I={
+home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
+send:'<path d="M5 19L19 5M9 5h10v10"/>',
+later:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>',
+coin:'<circle cx="12" cy="12" r="8"/><path d="M10 8h3a2 2 0 010 4h-3zm0 4h3.5a2 2 0 010 4H10zm1-6v2m0 8v2"/>',
+chart:'<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/>',
+ipo:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',
+prop:'<path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/>',
+term:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 11h2m2 0h2m-6 3h2m2 0h2"/>',
+bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20h4"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9m-3 0v3m-3-3v2"/>',
+bank:'<path d="M3 10l9-6 9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+check:'<path d="M5 12l5 5 9-10"/>'};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const gbp=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const spark=(a,c='#e3c891')=>{const mx=Math.max(...a),mn=Math.min(...a),p=a.map((v,i)=>`${(i/(a.length-1)*300).toFixed(1)},${(52-(v-mn)/(mx-mn||1)*46).toFixed(1)}`).join(' ');return `<svg class="spark" viewBox="0 0 300 58" preserveAspectRatio="none"><defs><linearGradient id="sg${a[0]}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><polygon points="0,58 ${p} 300,58" fill="url(#sg${a[0]})"/><polyline points="${p}" fill="none" stroke="${c}" stroke-width="2"/></svg>`};
+const S={pay:{name:'',amt:'0',mode:'bank',from:0},take:'0',cardIdx:0,frozen:[false,false,false],ladder:3,borrow:25,plan:3,linked:3};
+const accts=[{b:'NB',n:'Everyday current',o:'Northbank',v:3240.18},{b:'HS',n:'Savings pot',o:'Harbour Savings',v:12850},{b:'MT',n:'Joint account',o:'Meridian Trust',v:1915.42},{b:'CB',n:'Clavindish business',o:'Card payments',v:8620.55}];
+const tx=[['Coffee House','Card · Digital','-4.20','CH'],['Shop sale · QR','Business takings','+86.00','QR'],['Salary','Northbank','+3,150.00','SL'],['Pay later · 2 of 3','Laptop plan','-299.67','PL'],['BTC buy','Crypto','-250.00','₿']];
+const shares=[['ATLX','Atlas Robotics',14,186.40,2.4],['NVRA','Novara Energy',30,42.15,-0.8],['HLMS','Helm Software',8,312.90,1.1],['GRNW','Greenway Foods',55,18.62,0.6]];
+const ipos=[['Lumen Pay','Fintech','12 Jan','£18–£21','Open soon'],['Orbitra Space','Aerospace','26 Jan','£9–£11','Register interest'],['Verdant Homes','Property tech','9 Feb','£4–£5','Register interest']];
+const coins=[['BTC','Bitcoin',0.0842,71240,1.8],['ETH','Ethereum',1.62,3420,-0.6],['SOL','Solana',18.5,164,3.2]];
+const banks=['Northbank','Harbour Savings','Meridian Trust','Crestline Bank','Sterling & Co','Euro Direct'];
+const V={};
+V.splash=()=>`<div class="view full splash" id="v-splash"><div class="wm">Clavindish<small>GROUP</small></div><p style="color:var(--muted);margin-top:22px;font-size:.9rem">Your financial master key</p></div>`;
+const obs=[['One key. Every door.','Banking, payments, pay later, shares, IPOs, crypto and property, all opened by one app.'],['Bring your money with you','Link the bank accounts you already use through open banking. No transfers in, nothing to move.'],['Your money keeps moving','Clavindish helps your funds work together so nothing stands still, and shows each step up your financial ladder.']];
+V.ob=()=>`<div class="view full ob" id="v-ob"><svg class="key" viewBox="0 0 230 230"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d99e"/><stop offset="1" stop-color="#a8793f"/></linearGradient></defs><circle cx="115" cy="115" r="108" fill="rgba(201,169,110,.06)" stroke="rgba(201,169,110,.25)"/><circle cx="78" cy="115" r="34" fill="none" stroke="url(#kg)" stroke-width="12"/><circle cx="78" cy="115" r="12" fill="url(#kg)" opacity=".5"/><path d="M112 115h80m-22 0v22m-22-22v16" stroke="url(#kg)" stroke-width="12" stroke-linecap="round" fill="none"/></svg><h2 id="obh"></h2><p id="obp"></p><div class="dots" id="obd"></div><button class="cta" id="obn">Continue</button><button class="cta ghost" data-go="faceid">I already have an account</button></div>`;
+V.home=()=>{const tot=accts.reduce((a,x)=>a+x.v,0)+shares.reduce((a,s)=>a+s[2]*s[3],0)+coins.reduce((a,c)=>a+c[2]*c[3],0);return `<div class="view" id="v-home"><div class="top"><div><small>Good morning</small><h2>Alex Morgan</h2></div><button class="iconbtn" data-act="notes" aria-label="Notifications">${ic('bell')}<i class="dot"></i></button></div>
+<div class="hero"><div class="label">Total across everything</div><div class="big">£${Math.floor(tot).toLocaleString('en-GB')}<span>.${(tot%1).toFixed(2).slice(2)}</span></div><span class="up">▲ £1,284.60 this month</span>${spark([30,34,31,38,36,42,41,47,45,52,56,60])}</div>
+<div class="sec"><h3>Linked accounts</h3><button data-go="link">+ Link</button></div>
+${accts.map((a,i)=>`<button class="row" data-act="acct" data-i="${i}"><div class="ic">${a.b}</div><div class="mid"><b>${a.n}</b><em>${a.o}${i<3?' · open banking':''}</em></div><div class="amt">${gbp(a.v)}</div></button>`).join('')}
+<div class="sec"><h3>Quick actions</h3></div>
+<div class="hub">${[['send','Pay now','pay'],['later','Pay later','later'],['card','Cards','cards'],['coin','Crypto','crypto'],['chart','Shares','invest'],['ipo','IPOs','ipo'],['prop','Property','property'],['term','Take payment','business']].map(h=>`<button data-go="${h[2]}">${ic(h[0])}${h[1]}</button>`).join('')}</div>
+<div class="sec"><h3>Master key progress</h3><button data-go="ladder">View</button></div>
+<button class="row" data-go="ladder" style="display:block"><b>Step ${S.ladder} of 6 · Building your portfolio</b><em>Next: borrow against your investments at a lower rate</em><div class="prog"><i style="width:${S.ladder/6*100}%"></i></div></button>
+<div class="sec"><h3>Recent activity</h3></div>
+${tx.map(t=>`<div class="row"><div class="ic">${t[3]}</div><div class="mid"><b>${t[0]}</b><em>${t[1]}</em></div><div class="amt" style="color:${t[2][0]=='+'?'var(--green)':'#f4efe5'}">${t[2][0]}£${t[2].slice(1)}</div></div>`).join('')}
+<p class="mark">Sample data</p></div>`};
+V.link=()=>`<div class="view" id="v-link"><button class="back" data-go="home">${ic('back',18)} Home</button><div class="top"><div><h2>Link an account</h2><small>Secure open banking connection</small></div></div>
+<div class="card" style="margin-bottom:14px;display:flex;gap:12px;align-items:center">${ic('lock')}<p style="font-size:.8rem;color:var(--muted)">You log in with your own bank. Clavindish never sees your password and can only read what you approve.</p></div>
+${banks.map(b=>`<button class="row" data-act="bank" data-b="${b}"><div class="ic">${ic('bank',18)}</div><div class="mid"><b>${b}</b><em>Current, savings and cards</em></div><span style="color:var(--gold2)">›</span></button>`).join('')}</div>`;
+V.pay=()=>`<div class="view" id="v-pay"><div class="top"><div><h2>Pay now</h2><small>From any linked account</small></div></div>
+<div class="seg" id="paymode"><button data-m="bank" class="${S.pay.mode=='bank'?'on':''}">Bank transfer</button><button data-m="intl" class="${S.pay.mode=='intl'?'on':''}">International</button></div>
+<label class="field"><span>Recipient name</span><input id="pname" placeholder="e.g. Jordan Ellis" value="Jordan Ellis"></label>
+${S.pay.mode=='bank'?`<div class="split"><label class="field"><span>Sort code</span><input inputmode="numeric" value="40-12-76"></label><label class="field"><span>Account number</span><input inputmode="numeric" value="31926819"></label></div>`:`<label class="field"><span>IBAN</span><input value="DE89 3704 0044 0532 0130 00"></label><div class="split"><label class="field"><span>BIC / SWIFT</span><input value="COBADEFFXXX"></label><label class="field"><span>Currency</span><select><option>EUR €</option><option>USD $</option><option>AED</option><option>JPY ¥</option></select></label></div>`}
+<label class="field"><span>Pay from</span><select id="pfrom">${accts.map((a,i)=>`<option value="${i}">${a.n} · ${gbp(a.v)}</option>`).join('')}</select></label>
+<div class="amountbox"><div class="big" id="pamt">£${S.pay.amt}</div><small>${S.pay.mode=='intl'?'Sample rate 1 GBP = 1.17 EUR · fee shown before you confirm':'Arrives in seconds'}</small></div>
+<div class="keypad" data-pad="pay">${[1,2,3,4,5,6,7,8,9,'.',0,'⌫'].map(k=>`<button>${k}</button>`).join('')}</div>
+<button class="cta" data-act="payconfirm">Review and pay</button></div>`;
+V.later=()=>`<div class="view" id="v-later"><button class="back" data-go="home">${ic('back',18)} Home</button><div class="top"><div><h2>Pay later</h2><small>Spread the cost, no surprises</small></div></div>
+<div class="card"><div class="label">Recent purchase</div><div style="display:flex;justify-content:space-between;margin-top:6px"><b style="font-weight:500">Aurora Sound headphones</b><span>£349.00</span></div></div>
+<div class="sec"><h3>Choose a plan</h3></div>
+${[[3,'0% · 3 monthly payments'],[6,'Sample 4.9% · 6 monthly payments'],[12,'Sample 7.9% · 12 monthly payments']].map(p=>{const r=p[0]==3?0:p[0]==6?.049:.079,m=349*(1+r)/p[0];return `<button class="opt ${S.plan==p[0]?'on':''}" data-plan="${p[0]}"><div>${gbp(m)} a month<small>${p[1]}</small></div><span class="radio"></span></button>`}).join('')}
+<button class="cta" data-act="laterok">Split this purchase</button>
+<div class="sec"><h3>Active plans</h3></div>
+<div class="row"><div class="ic">PL</div><div class="mid"><b>Laptop</b><em>2 of 3 paid · next 5 Jan</em><div class="prog"><i style="width:66%"></i></div></div><div class="amt">£299.67</div></div>
+<p class="warn">Sample terms for the prototype. Pay later is credit; missed payments may affect your credit score.</p></div>`;
+const cardData=[['c-dig','Digital','•••• 4821','ALEX MORGAN','DIGITAL'],['c-phy','Physical','•••• 7703','ALEX MORGAN','PHYSICAL'],['c-bus','Business','•••• 1159','MORGAN STUDIO LTD','BUSINESS']];
+V.cards=()=>`<div class="view" id="v-cards"><div class="top"><div><h2>Cards</h2><small>Digital, physical and business</small></div></div>
+<div class="cards" id="cardrow">${cardData.map((c,i)=>`<div class="pcard ${c[0]} ${S.frozen[i]?'frozen':''}"><div class="t">Clavindish</div><div class="k">${c[1].toUpperCase()}</div><div class="chipm"></div><div class="num">${c[2]}</div><div class="nm">${c[3]}</div><div class="ty">${c[4]}</div></div>`).join('')}</div>
+<div class="sec"><h3 id="cname">${cardData[S.cardIdx][1]} card</h3></div>
+<div class="opt" style="cursor:default"><div>Freeze card<small>Instantly block new payments</small></div><button class="toggle ${S.frozen[S.cardIdx]?'on':''}" data-act="freeze" aria-label="Freeze card"></button></div>
+<div class="opt" style="cursor:default"><div>Online payments<small>Shops and subscriptions</small></div><button class="toggle on" data-act="tg" aria-label="Online payments"></button></div>
+<div class="opt" style="cursor:default"><div>Spending abroad<small>Pay like a local, sample rates</small></div><button class="toggle on" data-act="tg" aria-label="Abroad"></button></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><span style="font-size:.82rem">Monthly limit</span><b id="lim" style="font-weight:500">£2,500</b></div><input type="range" min="250" max="10000" step="250" value="2500" id="limr"></div>
+<div class="grid2" style="margin-top:10px"><button class="cta ghost" style="margin:0" data-act="pin">Show PIN</button><button class="cta" style="margin:0" data-act="wallet">Add to wallet</button></div></div>`;
+V.invest=()=>`<div class="view" id="v-invest"><div class="top"><div><h2>Invest</h2><small>Shares, IPOs and crypto in one place</small></div></div>
+<div class="seg"><button class="on" data-go="invest">Shares</button><button data-go="ipo">IPOs</button><button data-go="crypto">Crypto</button></div>
+<div class="hero"><div class="label">Shares portfolio</div><div class="big">${gbp(shares.reduce((a,s)=>a+s[2]*s[3],0))}</div><span class="up">▲ 1.3% today</span>${spark([20,22,21,25,24,27,30,29,33,35],'#8fd0a8')}</div>
+<div class="sec"><h3>Holdings</h3><button data-act="buyshare">+ Buy</button></div>
+${shares.map(s=>`<button class="row" data-act="share" data-t="${s[0]}"><div class="ic">${s[0].slice(0,2)}</div><div class="mid"><b>${s[1]}</b><em>${s[2]} shares · ${gbp(s[3])}</em></div><div class="amt">${gbp(s[2]*s[3])}<em class="${s[4]>0?'up':'down'}">${s[4]>0?'▲':'▼'} ${Math.abs(s[4])}%</em></div></button>`).join('')}
+<button class="cta ghost" data-go="borrow">Borrow against my shares</button></div>`;
+V.ipo=()=>`<div class="view" id="v-ipo"><div class="top"><div><h2>Invest</h2><small>Shares, IPOs and crypto in one place</small></div></div>
+<div class="seg"><button data-go="invest">Shares</button><button class="on" data-go="ipo">IPOs</button><button data-go="crypto">Crypto</button></div>
+<div class="card" style="margin-bottom:12px"><div class="label">IPO hub</div><p style="font-size:.84rem;color:#d8d2c5;margin-top:6px">Get in early as companies go public. Register interest, choose an amount and we'll tell you the moment the offer opens.</p></div>
+${ipos.map((p,i)=>`<button class="row" data-act="ipo" data-i="${i}"><div class="ic">${ic('ipo',18)}</div><div class="mid"><b>${p[0]}</b><em>${p[1]} · lists ${p[2]} · ${p[3]}</em></div><span class="pill g">${p[4]}</span></button>`).join('')}
+<div class="sec"><h3>Your IPO interests</h3></div><div class="row" style="cursor:default"><div class="ic">LP</div><div class="mid"><b>Lumen Pay</b><em>£500 reserved · allocation 12 Jan</em></div><span class="pill">Reserved</span></div>
+<p class="warn">Companies, dates and price ranges are sample data. IPO shares can fall as well as rise.</p></div>`;
+V.crypto=()=>`<div class="view" id="v-crypto"><div class="top"><div><h2>Invest</h2><small>Shares, IPOs and crypto in one place</small></div></div>
+<div class="seg"><button data-go="invest">Shares</button><button data-go="ipo">IPOs</button><button class="on" data-go="crypto">Crypto</button></div>
+<div class="hero"><div class="label">Crypto wallet</div><div class="big">${gbp(coins.reduce((a,c)=>a+c[2]*c[3],0))}</div><span class="up">▲ 1.6% today</span>${spark([12,15,13,18,17,21,19,24,26,25,29],'#e3c891')}</div>
+<div class="grid2" style="margin-top:12px"><button class="cta" style="margin:0" data-act="buycoin">Buy</button><button class="cta ghost" style="margin:0" data-act="sellcoin">Sell</button></div>
+<div class="sec"><h3>Assets</h3></div>
+${coins.map(c=>`<div class="row" style="cursor:default"><div class="ic">${c[0]}</div><div class="mid"><b>${c[1]}</b><em>${c[2]} ${c[0]} · ${gbp(c[3])}</em></div><div class="amt">${gbp(c[2]*c[3])}<em class="${c[4]>0?'up':'down'}">${c[4]>0?'▲':'▼'} ${Math.abs(c[4])}%</em></div></div>`).join('')}
+<div class="grid2" style="margin-top:6px"><button class="card" data-go="borrow" style="text-align:left"><div class="label">Borrow</div><b style="display:block;margin-top:4px;font-weight:500">Loan against crypto</b></button><button class="card" data-go="property" style="text-align:left"><div class="label">Property</div><b style="display:block;margin-top:4px;font-weight:500">Buy a home with crypto</b></button></div>
+<p class="warn">Crypto is high risk and prices move fast. Sample prices.</p></div>`;
+V.borrow=()=>{const port=shares.reduce((a,s)=>a+s[2]*s[3],0)+coins.reduce((a,c)=>a+c[2]*c[3],0),amt=port*S.borrow/100;return `<div class="view" id="v-borrow"><button class="back" data-go="invest">${ic('back',18)} Invest</button><div class="top"><div><h2>Borrow against investments</h2><small>Keep your shares and crypto, unlock their value</small></div></div>
+<div class="grid2"><div class="card mini"><small>Shares</small><b>${gbp(shares.reduce((a,s)=>a+s[2]*s[3],0))}</b></div><div class="card mini"><small>Crypto</small><b>${gbp(coins.reduce((a,c)=>a+c[2]*c[3],0))}</b></div></div>
+<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:.82rem"><span>Loan to value</span><b style="font-weight:500" id="ltv">${S.borrow}%</b></div><input type="range" min="10" max="50" step="5" value="${S.borrow}" id="ltvr"><div class="prog"><i style="width:${S.borrow*2}%;background:${S.borrow>40?'var(--red)':'linear-gradient(90deg,var(--rose),var(--gold2))'}"></i></div><p style="font-size:.72rem;color:var(--muted);margin-top:6px">${S.borrow>40?'Higher risk: a price fall could mean topping up':'Comfortable buffer against price moves'}</p></div>
+<div class="amountbox"><small>You could borrow</small><div class="big" id="bamt">${gbp(amt)}</div><small>Sample rate 6.4% APR · repay any time</small></div>
+<div class="opt on"><div>Offset mode<small>Investment growth reduces interest charged</small></div><span class="radio"></span></div>
+<button class="cta" data-act="borrowok">Borrow ${gbp(amt)}</button>
+<p class="warn">If the value of your investments falls, you may need to repay part of the loan or add more. Sample figures.</p></div>`};
+V.property=()=>`<div class="view" id="v-property"><div class="top"><div><h2>Property</h2><small>Find, fund and complete in one place</small></div></div>
+<div class="house"><svg viewBox="0 0 354 150" width="100%" height="150" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3557"/><stop offset="1" stop-color="#cf8a96"/></linearGradient></defs><rect width="354" height="150" fill="url(#sky)"/><circle cx="290" cy="40" r="18" fill="#e3c891" opacity=".8"/><path d="M0 120h354v30H0z" fill="#0f1726"/><path d="M110 120V72l62-38 62 38v48z" fill="#1b2a4a"/><path d="M98 76l74-46 74 46" stroke="#e3c891" stroke-width="5" fill="none"/><rect x="160" y="92" width="24" height="28" fill="#c9a96e"/><rect x="126" y="84" width="20" height="16" fill="#e3c891" opacity=".8"/><rect x="198" y="84" width="20" height="16" fill="#e3c891" opacity=".8"/></svg></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><b style="font-weight:500">14 Harbour View</b><em style="display:block;font-style:normal;font-size:.74rem;color:var(--muted)">3 bed townhouse · sample listing</em></div><div class="big" style="font-size:1.6rem">£425,000</div></div>
+<div class="sec"><h3>How you'll fund it</h3></div>
+<button class="opt on" data-fund="0"><div>Crypto-backed mortgage<small>Use BTC and ETH as deposit, keep holding them</small></div><span class="radio"></span></button>
+<button class="opt" data-fund="1"><div>Buy outright with crypto<small>Converted at completion, sample rate</small></div><span class="radio"></span></button>
+<button class="opt" data-fund="2"><div>Standard mortgage<small>From your linked accounts</small></div><span class="radio"></span></button>
+<div class="sec"><h3>Conveyancing tracker</h3><span class="pill g">On track</span></div>
+<div class="timeline">${[['Offer accepted','2 Dec','done'],['Searches and survey','In progress · 60%','now'],['Mortgage offer','Expected 10 Jan',''],['Exchange of contracts','Target 24 Jan',''],['Completion','Target 7 Feb','']].map(s=>`<div class="step ${s[2]}"><b>${s[0]}</b><em>${s[1]}</em></div>`).join('')}</div>
+<button class="cta" data-act="docs">Upload documents</button></div>`;
+V.business=()=>`<div class="view" id="v-business"><div class="top"><div><h2>Business</h2><small>Morgan Studio Ltd</small></div><button class="iconbtn" data-go="cards" aria-label="Business card">${ic('card',18)}</button></div>
+<div class="hero"><div class="label">Today's takings</div><div class="big" id="takings">£1,486<span>.50</span></div><span class="up">Lands in your business account instantly</span>${spark([5,9,8,14,12,18,22,21,27,31],'#8fd0a8')}</div>
+<button class="cta" data-go="take">Take a payment</button>
+<div class="grid2" style="margin-top:10px"><div class="card mini"><small>Fees today</small><b>£4.46</b></div><div class="card mini"><small>Payments</small><b id="pcount">23</b></div></div>
+<div class="sec"><h3>Recent sales</h3></div>
+${[['Table 4','Tap on terminal','£42.80'],['Online order','Payment link','£120.00'],['Walk-in','QR code','£18.50']].map(r=>`<div class="row" style="cursor:default"><div class="ic">${ic('term',18)}</div><div class="mid"><b>${r[0]}</b><em>${r[1]} · instant payout</em></div><div class="amt" style="color:var(--green)">+${r[2]}</div></div>`).join('')}
+<p class="mark">Sample data · fees illustrative</p></div>`;
+V.take=()=>`<div class="view" id="v-take"><button class="back" data-go="business">${ic('back',18)} Business</button><div class="top"><div><h2>Take a payment</h2><small>QR, link or any card terminal</small></div></div>
+<div class="amountbox"><div class="big" id="tamt">£${S.take}</div><small>Customer pays, money lands instantly</small></div>
+<div class="keypad" data-pad="take">${[1,2,3,4,5,6,7,8,9,'.',0,'⌫'].map(k=>`<button>${k}</button>`).join('')}</div>
+<div class="grid2" style="margin-top:12px"><button class="cta" style="margin:0" data-act="qr">Show QR code</button><button class="cta ghost" style="margin:0" data-act="plink">Payment link</button></div>
+<button class="cta ghost" data-act="tcode">Use a card terminal</button></div>`;
+V.ladder=()=>`<div class="view" id="v-ladder"><button class="back" data-go="home">${ic('back',18)} Home</button><div class="top"><div><h2>Your master key</h2><small>Each step unlocks the next</small></div></div>
+<div class="timeline">${[['Link your accounts','Everything in one view'],['Pay smarter','Pay now, pay later, below-market fees'],['Start investing','Shares, IPOs and crypto'],['Borrow against investments','Unlock value without selling'],['Own property','Crypto-backed or standard mortgage'],['Grow a business','Card payments, instant payouts']].map((s,i)=>`<div class="step ${i<S.ladder-1?'done':i==S.ladder-1?'now':''}"><b>${i+1}. ${s[0]}</b><em>${s[1]}</em></div>`).join('')}</div>
+<button class="cta" data-go="borrow">Take the next step</button></div>`;
+V.faceid=()=>`<div class="view full" id="v-faceid"></div>`;
+const order=['splash','ob','faceid','home','link','pay','later','cards','invest','ipo','crypto','borrow','property','business','take','ladder'];
+const tabs=[['home','home','Home'],['send','pay','Pay'],['chart','invest','Invest'],['prop','property','Property'],['term','business','Business']];
+const tabOf={home:'home',link:'home',later:'home',ladder:'home',pay:'pay',cards:'pay',invest:'invest',ipo:'invest',crypto:'invest',borrow:'invest',property:'property',business:'business',take:'business'};
+let cur='splash';
+function render(id){const el=document.getElementById('v-'+id);const h=V[id]();const t=document.createElement('div');t.innerHTML=h;const n=t.firstElementChild;if(el){n.classList.add('on');n.scrollTop=0;el.replaceWith(n)}else $('#views').appendChild(n);return n}
+function go(id){if(id=='faceid'){faceid(()=>go('home'));return}
+ document.querySelectorAll('.view.on').forEach(v=>v.classList.remove('on'));const n=render(id);requestAnimationFrame(()=>n.classList.add('on'));cur=id;
+ $('#tabbar').classList.toggle('hide',!tabOf[id]);$('#tabbar').innerHTML=tabs.map(t=>`<button class="${tabOf[id]==t[1]?'on':''}" data-go="${t[1]}">${ic(t[0])}${t[2]}</button>`).join('');
+ document.querySelectorAll('#jump button').forEach(b=>b.classList.toggle('on',b.dataset.go==id));if(id=='ob')obStep(0);closeSheet()}
+let ob=0;function obStep(i){ob=i;$('#obh').textContent=obs[i][0];$('#obp').textContent=obs[i][1];$('#obd').innerHTML=obs.map((_,j)=>`<i class="${j==i?'on':''}"></i>`).join('')}
+function overlay(h,ms,cb){const o=$('#ov');o.innerHTML=h;o.classList.add('on');if(ms)setTimeout(()=>{o.classList.remove('on');cb&&cb()},ms)}
+function faceid(cb){overlay('<div class="face"></div><h3>Face ID</h3><p>Confirming it\'s you</p>',1300,cb)}
+function done(t,p,cb){faceid(()=>overlay(`<div class="tick">${ic('check',44)}</div><h3>${t}</h3><p>${p}</p><button class="cta" style="max-width:260px" id="okb">Done</button>`));setTimeout(()=>{const b=$('#okb');if(b)b.onclick=()=>{$('#ov').classList.remove('on');cb&&cb()}},1400)}
+let tT;function toast(t,s){$('#tt').textContent=t;$('#ts').textContent=s;$('#toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('#toast').classList.remove('on'),3200)}
+function sheet(h){$('#sheet').innerHTML='<div class="grab"></div>'+h;$('#sheet').classList.add('on');$('#scrim').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on')}
+function qr(seed){let s=seed,r=()=>(s=(s*9301+49297)%233280)/233280,c='';const n=25;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<7&&y<7)||(x>17&&y<7)||(x<7&&y>17);if(f)continue;if(r()>.52)c+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}const fp=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#0a0f1a"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fbf8f2"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#0a0f1a"/>`;return `<svg viewBox="0 0 25 25" shape-rendering="crispEdges"><g fill="#0a0f1a">${c}</g>${fp(0,0)}${fp(18,0)}${fp(0,18)}</svg>`}
+function pad(k,which){let v=which=='pay'?S.pay.amt:S.take;if(k=='⌫')v=v.length>1?v.slice(0,-1):'0';else if(k=='.'){if(!v.includes('.'))v+='.'}else{if(v.includes('.')&&v.split('.')[1].length>=2)return;v=v=='0'?String(k):v+k;if(parseFloat(v)>99999)return}
+ if(which=='pay'){S.pay.amt=v;$('#pamt').textContent='£'+v}else{S.take=v;$('#tamt').textContent='£'+v}}
+const acts={
+notes:()=>sheet('<h3>Notifications</h3>'+[['IPO opening soon','Lumen Pay opens 12 Jan. Your £500 is reserved.'],['Payment received','£86.00 by QR code at your shop'],['Pay later reminder','Laptop plan payment due 5 Jan'],['Conveyancing update','Survey booked for 14 Harbour View']].map(n=>`<div class="row" style="cursor:default"><div class="nlogo">C</div><div class="mid"><b>${n[0]}</b><em style="white-space:normal">${n[1]}</em></div></div>`).join('')),
+acct:e=>{const a=accts[e.dataset.i];sheet(`<h3>${a.n}</h3><p>${a.o}${e.dataset.i<3?' · linked by open banking':''}</p><div class="big" style="margin:12px 0">${gbp(a.v)}</div><div class="grid2"><button class="cta" style="margin:0" data-go="pay">Pay from here</button><button class="cta ghost" style="margin:0" data-act="close">Close</button></div>`)},
+bank:e=>{const b=e.dataset.b;sheet(`<h3>Connect ${b}</h3><p>Clavindish would like to see your balances and transactions and make payments you approve. You can remove access at any time.</p><div class="opt on" style="margin-top:12px"><div>Balances and transactions</div><span class="radio"></span></div><div class="opt on"><div>Payments you approve</div><span class="radio"></span></div><button class="cta" data-act="bankok" data-b="${b}">Continue to ${b}</button>`)},
+bankok:e=>{closeSheet();overlay(`<div class="face" style="border-radius:50%"></div><h3>Connecting to ${e.dataset.b}</h3><p>Securely sending you to your bank to approve</p>`,1500,()=>{S.linked++;toast('Account linked',e.dataset.b+' is now in your Clavindish view');go('home')})},
+payconfirm:()=>{const a=parseFloat(S.pay.amt);if(!a){toast('Enter an amount','Use the keypad to choose how much to send');return}const nm=$('#pname').value||'recipient';sheet(`<h3>Check and pay</h3><div class="opt"><div>To<small>${nm}</small></div></div><div class="opt"><div>Amount<small>£${a.toFixed(2)}${S.pay.mode=='intl'?' · about €'+(a*1.17).toFixed(2)+' · sample fee £0.80':' · no fee'}</small></div></div><div class="opt"><div>From<small>${accts[$('#pfrom').value].n}</small></div></div><button class="cta" data-act="payok">Pay £${a.toFixed(2)}</button>`)},
+payok:()=>{closeSheet();done('Payment sent','£'+parseFloat(S.pay.amt).toFixed(2)+' is on its way.',()=>{S.pay.amt='0';go('home')})},
+laterok:()=>done('Plan set up','Your purchase is now split over '+S.plan+' months.',()=>go('home')),
+freeze:e=>{S.frozen[S.cardIdx]=!S.frozen[S.cardIdx];e.classList.toggle('on');document.querySelectorAll('.pcard')[S.cardIdx].classList.toggle('frozen');toast(S.frozen[S.cardIdx]?'Card frozen':'Card unfrozen',cardData[S.cardIdx][1]+' card')},
+tg:e=>e.classList.toggle('on'),
+pin:()=>{overlay('<div class="face"></div><h3>Face ID</h3>',1100,()=>sheet('<h3>Your PIN</h3><div class="code" style="margin-top:10px"><span class="label">'+cardData[S.cardIdx][1]+' card</span><b>4 9 1 7</b></div><p style="margin-top:10px">Hidden again when you close this.</p>'))},
+wallet:()=>toast('Added to wallet',cardData[S.cardIdx][1]+' card ready to tap'),
+share:e=>{const s=shares.find(x=>x[0]==e.dataset.t);sheet(`<h3>${s[1]}</h3><p>${s[0]} · ${gbp(s[3])} per share · sample price</p>${spark([3,5,4,6,8,7,9,11,10,12],s[4]>0?'#8fd0a8':'#e39aa5')}<div class="grid2" style="margin-top:12px"><button class="cta" style="margin:0" data-act="tradeok" data-x="Bought">Buy</button><button class="cta ghost" style="margin:0" data-act="tradeok" data-x="Sold">Sell</button></div>`)},
+buyshare:()=>sheet('<h3>Buy shares</h3><label class="field"><span>Search companies</span><input value="Atlas Robotics"></label><label class="field"><span>Amount</span><input value="£250" inputmode="decimal"></label><button class="cta" data-act="tradeok" data-x="Bought">Buy now</button>'),
+tradeok:e=>{closeSheet();done(e.dataset.x==='Sold'?'Order placed':'Order placed',e.dataset.x+' at the next available price.',()=>go(cur))},
+ipo:e=>{const p=ipos[e.dataset.i];sheet(`<h3>${p[0]}</h3><p>${p[1]} · expected listing ${p[2]} · price range ${p[3]} (sample)</p><div class="chips" style="margin:14px 0" id="ipoch">${['£100','£250','£500','£1,000'].map((c,i)=>`<button class="chip ${i==1?'on':''}" data-chip>${c}</button>`).join('')}</div><div class="opt on"><div>Notify me when the offer opens</div><span class="radio"></span></div><button class="cta" data-act="ipook" data-n="${p[0]}">Register interest</button><p class="warn">An IPO allocation isn't guaranteed. Shares can fall as well as rise.</p>`)},
+ipook:e=>{closeSheet();done('Interest registered','We\'ll tell you when '+e.dataset.n+' opens.',()=>go('ipo'))},
+buycoin:()=>sheet('<h3>Buy crypto</h3><div class="seg" style="margin-top:8px"><button class="on" data-chip>BTC</button><button data-chip>ETH</button><button data-chip>SOL</button></div><label class="field"><span>Amount</span><input value="£250" inputmode="decimal"></label><label class="field"><span>Pay from</span><select>'+accts.map(a=>'<option>'+a.n+'</option>').join('')+'</select></label><button class="cta" data-act="tradeok" data-x="Bought">Buy now</button>'),
+sellcoin:()=>sheet('<h3>Sell crypto</h3><div class="seg" style="margin-top:8px"><button class="on" data-chip>BTC</button><button data-chip>ETH</button><button data-chip>SOL</button></div><label class="field"><span>Amount</span><input value="£100" inputmode="decimal"></label><button class="cta" data-act="tradeok" data-x="Sold">Sell now</button>'),
+borrowok:()=>done('Loan approved',$('#bamt').textContent+' is in your everyday account.',()=>{S.ladder=Math.max(S.ladder,4);go('home')}),
+docs:()=>toast('Documents uploaded','Your conveyancer has been notified'),
+qr:()=>{const a=parseFloat(S.take);if(!a){toast('Enter an amount','Type the amount to charge');return}sheet(`<h3>Scan to pay £${a.toFixed(2)}</h3><p>Customer scans with any phone camera and pays by bank or card.</p><div class="qr">${qr(Math.round(a*100))}</div><button class="cta ghost" data-act="paid">Simulate customer paying</button>`)},
+plink:()=>{const a=parseFloat(S.take)||0;sheet(`<h3>Payment link</h3><p>Send by text, email or social.</p><div class="code" style="margin-top:12px"><span class="label">Link</span><b style="font-size:1rem;letter-spacing:.02em;font-family:var(--sans)">pay.clavindish.com/ms/${(a*100|0).toString(36)}k7</b></div><button class="cta" data-act="copy">Copy link</button><button class="cta ghost" data-act="paid">Simulate customer paying</button>`)},
+tcode:()=>sheet(`<h3>Use a card terminal</h3><p>Load this access code onto any unused card terminal to take card payments straight into Clavindish.</p><div class="code" style="margin-top:12px"><span class="label">Access code</span><b>CLV-48K-27Q</b></div><button class="cta ghost" data-act="paid">Simulate a card tap</button>`),
+copy:()=>toast('Link copied','Ready to paste'),
+paid:()=>{const a=parseFloat(S.take)||42.8;closeSheet();toast('Payment received','£'+a.toFixed(2)+' is already in your business account');setTimeout(()=>{S.take='0';go('business')},900)},
+close:()=>closeSheet()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-act],[data-m],[data-plan],[data-fund],[data-chip],.keypad button,#obn');if(!t)return;
+ if(t.id=='obn'){ob<2?obStep(ob+1):go('faceid');return}
+ if(t.closest('.keypad')){pad(t.textContent,t.closest('.keypad').dataset.pad);return}
+ if(t.dataset.m){S.pay.mode=t.dataset.m;go('pay');return}
+ if(t.dataset.plan){S.plan=+t.dataset.plan;document.querySelectorAll('[data-plan]').forEach(b=>b.classList.toggle('on',b==t));return}
+ if(t.dataset.fund){document.querySelectorAll('[data-fund]').forEach(b=>b.classList.toggle('on',b==t));return}
+ if(t.hasAttribute('data-chip')){[...t.parentElement.children].forEach(b=>b.classList.toggle('on',b==t));return}
+ if(t.dataset.go)go(t.dataset.go);else if(acts[t.dataset.act])acts[t.dataset.act](t)});
+document.addEventListener('input',e=>{if(e.target.id=='limr')$('#lim').textContent='£'+(+e.target.value).toLocaleString('en-GB');
+ if(e.target.id=='ltvr'){S.borrow=+e.target.value;const y=$('#v-borrow').scrollTop;go('borrow');$('#v-borrow').scrollTop=y;$('#ltvr').focus()}});
+$('#scrim').onclick=closeSheet;
+document.addEventListener('scroll',e=>{if(e.target.id=='cardrow'){const i=Math.round(e.target.scrollLeft/(e.target.clientWidth*.88+12));if(i!=S.cardIdx&&cardData[i]){S.cardIdx=i;$('#cname').textContent=cardData[i][1]+' card';const tg=$('[data-act=freeze]');tg&&tg.classList.toggle('on',S.frozen[i])}}},true);
+$('#jump').innerHTML=[['ob','Welcome'],['home','Home'],['link','Link a bank'],['pay','Pay now'],['later','Pay later'],['cards','Cards'],['invest','Shares'],['ipo','IPOs'],['crypto','Crypto'],['borrow','Borrow'],['property','Property'],['business','Business'],['take','Take payment'],['ladder','Master key']].map(j=>`<button data-go="${j[0]}">${j[1]}</button>`).join('');
+let tour=null;
+function runTour(){clearTimeout(tour);const steps=[['ob',0],['home',3500],['link',4000],['pay',3500],['later',3500],['cards',3500],['invest',3500],['ipo',3500],['crypto',3500],['borrow',3500],['property',4000],['business',3500],['take',3000],['ladder',3500],['home',3500]];let i=0;const nx=()=>{if(i>=steps.length)return;go(steps[i][0]);i++;tour=setTimeout(nx,steps[i]?steps[i][1]:0)};nx();setTimeout(()=>toast('Payment received','£86.00 by QR code at your shop'),24000)}
+$('#tour').onclick=runTour;$('#restart').onclick=()=>{clearTimeout(tour);go('splash');setTimeout(()=>go('ob'),1600)};
+const tick=()=>{const d=new Date();$('#clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,30000);
+go('splash');setTimeout(()=>{if(cur=='splash')go('ob')},1600);
+}
+</script>
+<a href="/clavindish-app-demo.zip" download id="dlfab" style="display:none;position:fixed;right:14px;bottom:14px;z-index:9999;background:#c9a96e;color:#0b1020;border-radius:999px;padding:11px 16px;font:600 13px Inter,Arial,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4)">&#11015; Download</a>
+<style>@media(max-width:860px){#dlfab{display:block!important}}</style>
+</body>
+</html>
