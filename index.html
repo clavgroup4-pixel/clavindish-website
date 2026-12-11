@@ -48,9 +48,10 @@ header.scrolled{background:rgba(10,15,26,.94);backdrop-filter:blur(10px);border-
 .hero-logo{width:min(560px,80vw);height:auto;display:block;margin-bottom:1.6rem;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
 .brand .name{font-family:var(--serif);font-size:1.45rem;font-weight:700;letter-spacing:.06em}
 .brand .name small{display:block;font-family:var(--sans);font-size:.58rem;letter-spacing:.42em;color:var(--gold);font-weight:500;margin-top:-2px}
-.links{display:flex;gap:1.6rem;font-size:.74rem;letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;color:var(--muted)}
+.links{display:flex;gap:clamp(.75rem,1vw,1.3rem);margin-inline:1.2rem;font-size:.7rem;letter-spacing:.09em;white-space:nowrap;text-transform:uppercase;color:var(--muted)}
 .links a:hover{color:var(--gold2)}
-@media(max-width:1180px){.links{display:none}}
+@media(max-width:1360px){.links{display:none}}
+header .btn{white-space:nowrap}
 
 /* hero */
 .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 0;border:0;background:linear-gradient(90deg,rgba(10,15,26,.85) 0%,rgba(10,15,26,.55) 45%,rgba(10,15,26,0) 100%),linear-gradient(0deg,rgba(10,15,26,.9) 0%,rgba(10,15,26,0) 35%)}
