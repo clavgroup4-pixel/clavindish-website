@@ -345,7 +345,7 @@ footer{background:rgba(8,11,19,.9)}
   <div class="wrap nav">
     <a href="#top" class="brand" aria-label="Clavindish Group home"><img class="logo" src="logo.svg" alt="Clavindish Group"></a>
     <nav class="links">
-      <a href="#hub">The Hub</a><a href="#terminal">Merchants</a><a href="#services" data-open="property">Property</a><a href="#market">Market</a><a href="#investors">Investors</a><a href="#insights">Insights</a><a href="#founder">Founder</a>
+      <a href="#hub">The Hub</a><a href="#terminal">Merchants</a><a href="#services" data-open="property">Property</a><a href="#qtbot">Quantum Bot</a><a href="#market">Market</a><a href="#investors">Investors</a><a href="#insights">Insights</a><a href="#founder">Founder</a>
     </nav>
     <a href="#callback" class="btn ghost">Request a callback</a>
   </div>
@@ -508,6 +508,94 @@ footer{background:rgba(8,11,19,.9)}
   </div>
 </section>
 
+<!-- ===== Quantum Trading Bot section (insert before #compliance) ===== -->
+<style>
+#qtbot .qt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+#qtbot .qt-card{border:1px solid var(--line);background:rgba(15,23,38,.72);border-radius:14px;padding:26px}
+#qtbot .qt-card h3{font-family:var(--serif);font-size:26px;font-weight:500;color:#f4efe5;margin:14px 0 8px}
+#qtbot .qt-card p{color:var(--muted);margin:0;font-size:15.5px;line-height:1.6}
+#qtbot .qt-ico{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold2)}
+#qtbot .qt-sub{font-family:var(--serif);font-size:34px;font-weight:500;color:#f4efe5;margin:64px 0 6px}
+#qtbot .qt-steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+#qtbot .qt-steps li{counter-increment:s;border-top:1px solid var(--gold);padding-top:18px}
+#qtbot .qt-steps li::before{content:counter(s);font-family:var(--serif);font-size:40px;color:var(--gold2);display:block;line-height:1}
+#qtbot .qt-steps b{display:block;color:#f4efe5;font-weight:600;margin:10px 0 6px}
+#qtbot .qt-steps span{color:var(--muted);font-size:15px;line-height:1.6}
+#qtbot .qt-why{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:64px}
+#qtbot .qt-why p{color:var(--muted);line-height:1.7}
+#qtbot .qt-why ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+#qtbot .qt-why li{padding:14px 18px;border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:15.5px}
+#qtbot .qt-why li i{color:var(--rose);font-style:normal;margin-right:8px}
+#qtbot .qt-risk{margin-top:56px;border:1px solid var(--rose);border-radius:14px;padding:24px 26px;background:rgba(207,138,150,.07)}
+#qtbot .qt-risk h4{margin:0 0 8px;color:var(--rose);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+#qtbot .qt-risk p{margin:0;color:var(--text);font-size:15px;line-height:1.65}
+#qtbot .qt-cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:34px}
+#qtbot .qt-cta small{color:var(--muted)}
+@media(max-width:900px){#qtbot .qt-grid,#qtbot .qt-why{grid-template-columns:minmax(0,1fr)}#qtbot .qt-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#qtbot .qt-steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="qtbot">
+  <div class="wrap">
+    <div class="eyebrow reveal">New · Quantum Trading Bot</div>
+    <h2 class="reveal">Trading, guided by quantum-inspired intelligence.</h2>
+    <p class="lead reveal">The Clavindish Quantum Trading Bot is an automated trading tool that combines quantum-inspired algorithms with machine learning to analyse markets, weigh up risk and manage trades within limits you set — inside the same hub as the rest of your money.</p>
+
+    <div class="qt-grid">
+      <div class="qt-card reveal">
+        <div class="qt-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.2"/><path d="M12 12l4-6"/></svg></div>
+        <h3>Quantum-inspired analysis</h3>
+        <p>Borrows mathematics from quantum computing to explore a huge number of market scenarios and portfolio combinations, then looks for the strongest balance of opportunity and risk — running on today's hardware.</p>
+      </div>
+      <div class="qt-card reveal">
+        <div class="qt-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></div>
+        <h3>Machine-learning signals</h3>
+        <p>Models scan price, volume and volatility data for patterns that are hard to spot by eye, and keep learning as market conditions change.</p>
+      </div>
+      <div class="qt-card reveal">
+        <div class="qt-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+        <h3>Rules you control</h3>
+        <p>You choose the markets, position sizes and maximum risk. The bot is designed to work only inside your limits, and you can review or pause it at any time.</p>
+      </div>
+    </div>
+
+    <h3 class="qt-sub reveal">How it works with Clavindish</h3>
+    <ol class="qt-steps">
+      <li class="reveal"><b>Link your assets</b><span>Connect your Clavindish shares and crypto alongside your everyday accounts in the hub.</span></li>
+      <li class="reveal"><b>Set your rules</b><span>Pick your markets, risk level, stop-losses and how much the bot can use.</span></li>
+      <li class="reveal"><b>The bot gets to work</b><span>It runs scenario analysis around the clock and acts on opportunities that fit your rules.</span></li>
+      <li class="reveal"><b>Track it in one place</b><span>Every trade, balance and risk alert appears in your Clavindish app, next to the rest of your finances.</span></li>
+    </ol>
+
+    <div class="qt-why">
+      <div>
+        <h3 class="qt-sub reveal" style="margin-top:0">Why quantum?</h3>
+        <p class="reveal">Two problems sit at the heart of trading: simulating what the market might do next, and choosing the best mix of assets from an astronomical number of options. These are exactly the kinds of maths quantum computing is built for. Major banks are already testing it — HSBC and IBM reported up to a 34% improvement in predicting bond-trade fills in a 2025 trial.</p>
+        <p class="reveal">Full-scale quantum computers are still emerging, so today the bot uses quantum-inspired and hybrid methods that run on classical hardware. As quantum technology matures, Clavindish intends to build it in.</p>
+      </div>
+      <ul>
+        <li class="reveal"><i>◆</i>Works in tandem with your shares and crypto in the Clavindish hub</li>
+        <li class="reveal"><i>◆</i>Clear reporting on every decision the bot makes</li>
+        <li class="reveal"><i>◆</i>Your limits, your rules — pause whenever you like</li>
+        <li class="reveal"><i>◆</i>Delivered through FCA-authorised partner firms</li>
+      </ul>
+    </div>
+
+    <div class="qt-risk reveal" role="note">
+      <h4>Risk warning</h4>
+      <p>Capital at risk. Trading shares and cryptoassets is high risk, and automated trading can lose money quickly. The value of investments can go down as well as up and you may get back less than you put in. The Quantum Trading Bot does not guarantee profits, and past performance is not a reliable indicator of future results. Don't invest unless you're prepared to lose all the money you invest. Cryptoassets are a high-risk investment and you should not expect to be protected if something goes wrong.</p>
+    </div>
+
+    <div class="qt-cta reveal">
+      <a class="btn solid" href="#callback" id="qtCta">Register your interest</a>
+      <small>Request a callback and our team will explain how the Quantum Trading Bot works.</small>
+    </div>
+  </div>
+</section>
+<script>
+{const b=document.getElementById('qtCta');if(b)b.addEventListener('click',()=>{const s=document.querySelector('#cbForm select[name=topic]');if(s){if(![...s.options].some(o=>o.value==='Quantum Trading Bot'||o.text==='Quantum Trading Bot'))s.add(new Option('Quantum Trading Bot'),0);s.value='Quantum Trading Bot'}});}
+</script>
+<!-- ===== end Quantum Trading Bot section ===== -->
+
 <!-- COMPLIANCE -->
 <section class="band" id="compliance">
   <div class="wrap split">
@@ -604,7 +692,7 @@ footer{background:rgba(8,11,19,.9)}
           <label>Email (optional)<input type="email" name="email"></label>
           <label>Preferred time<select name="time"><option>Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
         </div>
-        <label>I'm interested in<select name="topic"><option>Investing in Clavindish</option><option>Partnership</option><option>Merchant payments / card terminal</option><option>Property transactions</option><option>Press</option><option>Other</option></select></label>
+        <label>I'm interested in<select name="topic"><option>Investing in Clavindish</option><option>Partnership</option><option>Merchant payments / card terminal</option><option>Property transactions</option><option>Quantum Trading Bot</option><option>Press</option><option>Other</option></select></label>
         <label>Message (optional)<textarea rows="3" name="msg"></textarea></label>
         <label class="check"><input type="checkbox" required> I agree to Clavindish Group contacting me about my enquiry.</label>
         <button class="btn solid" type="submit" style="justify-content:center">Request a callback</button>
@@ -622,7 +710,7 @@ footer{background:rgba(8,11,19,.9)}
         <p style="margin-top:1.2rem;max-width:300px">A stand-alone fintech hub for banking, payments, credit, investing and property — in one place.</p>
       </div>
       <div><h5>Hub</h5><ul><li><a href="#hub">Digital account</a></li><li><a href="#hub">Pay now &amp; pay later</a></li><li><a href="#hub">Shares &amp; crypto</a></li><li><a href="#services" data-open="property">Property</a></li></ul></div>
-      <div><h5>Company</h5><ul><li><a href="#founder">Founder</a></li><li><a href="#investors">Investors</a></li><li><a href="#compliance">Regulation</a></li><li><a href="#insights">Newsletter</a></li><li><a href="#callback">Contact</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#founder">Founder</a></li><li><a href="#investors">Investors</a></li><li><a href="#qtbot">Quantum Trading Bot</a></li><li><a href="#compliance">Regulation</a></li><li><a href="#insights">Newsletter</a></li><li><a href="#callback">Contact</a></li></ul></div>
       <div><h5>Contact</h5><ul><li>Laurence Kerin, Founder</li><li>info@clavindishgroup.com</li><li>London, United Kingdom</li></ul></div>
     </div>
     <div class="legal">
